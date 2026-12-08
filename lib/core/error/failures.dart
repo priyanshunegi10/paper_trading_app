@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 
-sealed class Failures extends Equatable {
+sealed class Failure extends Equatable {
   final String message;
 
-  const Failures(this.message);
+  const Failure(this.message);
 
   @override
   List<Object?> get props => [message];
@@ -12,11 +12,11 @@ sealed class Failures extends Equatable {
   String toString() => '$runtimeType: $message';
 }
 
-final class ServerFailure extends Failures {
+final class ServerFailure extends Failure {
   const ServerFailure(super.message);
 }
 
-final class RateLimitFailure extends Failures {
+final class RateLimitFailure extends Failure {
   final Duration? retryAfter;
 
   const RateLimitFailure(super.message, {this.retryAfter});
@@ -25,30 +25,30 @@ final class RateLimitFailure extends Failures {
   List<Object?> get props => [...super.props, retryAfter];
 }
 
-final class NetworkFailure extends Failures {
+final class NetworkFailure extends Failure {
   const NetworkFailure(super.message);
 }
 
-final class CacheFailure extends Failures {
+final class CacheFailure extends Failure {
   const CacheFailure(super.message);
 }
 
-final class AuthFailure extends Failures {
+final class AuthFailure extends Failure {
   const AuthFailure(super.message);
 }
 
-final class ValidationFailure extends Failures {
+final class ValidationFailure extends Failure {
   const ValidationFailure(super.message);
 }
 
-final class InsufficientBalanceFailure extends Failures {
+final class InsufficientBalanceFailure extends Failure {
   const InsufficientBalanceFailure(super.message);
 }
 
-final class InsufficientHoldingsFailure extends Failures {
+final class InsufficientHoldingsFailure extends Failure {
   const InsufficientHoldingsFailure(super.message);
 }
 
-final class UnexpectedFailure extends Failures {
+final class UnexpectedFailure extends Failure {
   const UnexpectedFailure(super.message);
 }
